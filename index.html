@@ -1,233 +1,116 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <title>Fin de semana contigo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243f">
+  <meta name="description" content="Tablero de números del 00 al 99 para separaciones.">
+  <title>Tablero de números | 00 al 99</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      color-scheme: light;
+      --navy: #10243f;
+      --muted: #52617a;
+      --line: #dfe5ed;
+      --bg: #f3f6fa;
+      --white: #fff;
+      --accent: #d18f18;
+      --accent-light: #fff0c9;
+      --green: #167c54;
     }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #ff9a9e 0, #fbc2eb 30%, #2b2b3c 100%);
-      color: #fff;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.25);
-      z-index: -1;
-    }
-
-    .card {
-      background: rgba(10, 10, 20, 0.88);
-      border-radius: 24px;
-      padding: 28px 24px 24px;
-      max-width: 420px;
-      width: 92%;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .badge-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      background: rgba(255,255,255,0.06);
-      border-radius: 999px;
-      padding: 6px 12px;
-      margin-bottom: 14px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffb347;
-      box-shadow: 0 0 8px rgba(255,179,71,0.9);
-    }
-
-    h1 {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
-    .sub {
-      font-size: 0.98rem;
-      opacity: 0.9;
-      margin-bottom: 18px;
-    }
-
-    .highlight-name {
-      font-weight: 600;
-      color: #ffdf9e;
-    }
-
-    .steps {
-      list-style: none;
-      margin: 14px 0 18px;
-      font-size: 0.95rem;
-    }
-
-    .steps li {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 8px;
-      align-items: flex-start;
-    }
-
-    .steps span.num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .steps span.text {
-      opacity: 0.9;
-    }
-
-    .countdown-box {
-      font-size: 0.85rem;
-      opacity: 0.9;
-      margin-bottom: 18px;
-    }
-
-    .count-label {
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-size: 0.72rem;
-      opacity: 0.7;
-    }
-
-    #countdown {
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    .cta {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-main {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.98rem;
-      background: linear-gradient(135deg, #ff9a9e, #fecf73);
-      color: #13131f;
-      text-decoration: none;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.45);
-    }
-
-    .btn-main:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.03);
-      box-shadow: 0 14px 30px rgba(0,0,0,0.55);
-    }
-
-    .note {
-      font-size: 0.82rem;
-      opacity: 0.8;
-      text-align: center;
-    }
-
-    .footer {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.75rem;
-      opacity: 0.7;
-    }
-
-    @media (min-width: 600px) {
-      .card {
-        padding: 32px 30px 26px;
-      }
-      h1 {
-        font-size: 1.9rem;
-      }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--navy); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .shell { max-width: 1010px; padding: 26px 16px 54px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .brand { font-size: 12px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .route-tag { font-size: 12px; padding: 8px 12px; background: #e6edf7; border-radius: 20px; color: #37516f; font-weight: 650; }
+    .intro { text-align: center; margin: 14px 0 22px; }
+    .intro h1 { font-size: clamp(28px, 5vw, 43px); letter-spacing: -0.045em; margin: 0 0 8px; }
+    .intro p { color: var(--muted); font-size: 15px; margin: 0; }
+    .panel { background: var(--white); border: 1px solid #e6ebf1; border-radius: 22px; padding: clamp(12px, 3vw, 27px); box-shadow: 0 12px 40px rgba(16, 36, 63, 0.055); }
+    .summary { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .stat { display: inline-flex; align-items: center; gap: 7px; background: #f4f7fb; border-radius: 50px; padding: 9px 14px; font-size: 13px; color: #4d5e73; }
+    .stat strong { font-size: 17px; color: var(--navy); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--green); }
+    .dot.marked { background: #d29528; }
+    .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(3px, 0.8vw, 9px); max-width: 740px; margin: 0 auto; }
+    .number { aspect-ratio: 1 / 1; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #152b48; font-weight: 750; font-size: clamp(12px, 2.4vw, 22px); font-variant-numeric: tabular-nums; position: relative; user-select: none; }
+    .number.marked { background: var(--accent-light); border-color: #e4b45b; color: #97712d; }
+    .number.marked::after { content: ""; position: absolute; left: 15%; right: 15%; top: 50%; height: 3px; border-radius: 2px; background: #b43a2d; transform: rotate(-22deg); pointer-events: none; }
+    button.number { width: 100%; font-family: inherit; cursor: pointer; transition: transform .12s, border-color .12s; }
+    button.number:hover { border-color: #586d89; transform: translateY(-2px); }
+    button.number:focus-visible, .action:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #2479bd; outline-offset: 3px; }
+    .legend { text-align: center; font-size: 12px; color: var(--muted); margin: 18px 0 0; }
+    .legend-symbol { display: inline-block; border: 1px solid var(--line); width: 11px; height: 11px; border-radius: 3px; margin: 0 5px 0 14px; vertical-align: -1px; }
+    .legend-symbol.marked { background: var(--accent-light); border-color: #e4b45b; }
+    .notice { max-width: 850px; margin: 22px auto 0; text-align: center; border-radius: 17px; background: var(--navy); color: white; padding: 25px 20px; }
+    .notice p { line-height: 1.65; margin: 0; font-size: clamp(14px, 2vw, 17px); }
+    .notice .warning { font-size: clamp(15px, 2vw, 18px); margin-top: 12px; font-weight: 800; color: #ffd47c; }
+    .admin-panel { max-width: 740px; margin: 0 auto 19px; padding: 19px; border: 1px solid #d6e0ee; border-radius: 17px; background: #edf3fb; }
+    .admin-panel h2 { margin: 0 0 4px; font-size: 19px; }
+    .admin-panel p { margin: 0 0 13px; font-size: 13px; color: var(--muted); }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .admin-actions label { font-size: 13px; font-weight: 700; }
+    .admin-actions input { background: white; width: 84px; padding: 11px; border: 1px solid #bccadc; border-radius: 9px; font-size: 18px; text-align: center; font-family: inherit; }
+    .action { border: 0; background: var(--navy); color: white; font-weight: 750; font-size: 14px; padding: 13px 17px; border-radius: 9px; cursor: pointer; font-family: inherit; }
+    .action.secondary { background: white; color: var(--navy); border: 1px solid #b8c8dc; }
+    .admin-footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .back-link { color: #164c88; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .feedback { min-height: 20px; margin: 0; color: #365b71; font-size: 13px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 530px) {
+      .shell { padding: 16px 10px 30px; }
+      .panel { border-radius: 15px; }
+      .number { border-radius: 5px; font-size: 12px; }
+      .number.marked::after { height: 2px; }
+      .stat { padding: 7px 10px; }
+      .stat strong { font-size: 15px; }
+      .admin-actions input { width: 70px; }
     }
   </style>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="overlay"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">Tablero de números</div>
+      <span class="route-tag" id="routeTag">Vista pública</span>
+    </header>
 
-  <main class="card">
-    <div class="badge-date">
-      <span class="badge-dot"></span>
-      <span>Fin de semana juntos</span>
-    </div>
+    <section class="intro">
+      <h1>Elige tu número</h1>
+      <p>Números del <strong>00 al 99</strong>. Consulta cuáles están disponibles.</p>
+    </section>
 
-    <h1>Una invitación para este fin de semana. ✨</h1>
+    <section class="panel" aria-label="Matriz de números">
+      <div class="summary" aria-live="polite">
+        <span class="stat"><span class="dot"></span>Disponibles <strong id="availableCount">100</strong></span>
+        <span class="stat"><span class="dot marked"></span>Tachados <strong id="markedCount">0</strong></span>
+      </div>
 
-    <p class="sub">
-      Me encantaría compartir contigo este fin de semana.<br><br>
-      No te diré aún los detalles (porque eso hace parte de la magia),
-      pero sí puedo prometerte que será un fin de semana tranquilo, bonito
-      y hecho con todo mi cariño.<br><br>
-      <span class="highlight-name">¿Aceptas vivirlo conmigo?</span>
-    </p>
+      <section id="adminPanel" class="admin-panel" hidden>
+        <h2>Administrar tablero</h2>
+        <p>Escribe un número para tacharlo o liberarlo. También puedes tocar cualquier casilla para cambiar su estado.</p>
+        <form id="editForm" class="admin-actions">
+          <label for="numberInput">Número</label>
+          <input id="numberInput" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="00" autocomplete="off" required aria-label="Número del 00 al 99">
+          <button class="action" type="submit" id="markButton">Tachar</button>
+          <button class="action secondary" type="button" id="unmarkButton">Liberar</button>
+        </form>
+        <div class="admin-footer">
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          <a class="back-link" href="#">Volver a vista pública</a>
+        </div>
+      </section>
 
-    <ul class="steps">
-      <li>
-        <span class="num">1</span>
-        <span class="text">Reserva este fin de semana solo para nosotros.</span>
-      </li>
-      <li>
-        <span class="num">2</span>
-        <span class="text">Desconéctate de todo lo demás: este tiempo es para ti.</span>
-      </li>
-      <li>
-        <span class="num">3</span>
-        <span class="text">Trae tus ganas de descansar, reír y disfrutar cada momento.</span>
-      </li>
-    </ul>
+      <div id="numberGrid" class="grid" aria-label="Números del 00 al 99"></div>
+      <p class="legend"><span class="legend-symbol"></span>Disponible <span class="legend-symbol marked"></span>Tachado / separado</p>
+    </section>
 
-
-    <div class="cta">
-    
-      
-      <a class="btn-main" href=" href=https://wa.me/573194816410?text=Sí%2C%20acepto%20vivir%20ese%20fin%20de%20semana%20contigo%20%E2%9D%A4">Sí, acepto vivirlo contigo 💌</a>
-        
-      <p class="note">
-        Si algo cambia, solo dime. Pero ojalá este fin de semana siga siendo nuestro.
-      </p>
-    </div>
-
-    <div class="footer">
-      Hecho con cariño, pensando solo en ti.
-    </div>
+    <footer class="notice">
+      <p>Para participar haz la transferencia al número <strong id="transferNumber">XX</strong> y envía el comprobante para contar con tu separación.</p>
+      <p class="warning">Recuerda que boleta que no sea pagada, no juega.</p>
+    </footer>
   </main>
-
-  
 </body>
 </html>
